@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f7fb">
+<title>AG-10 | Educational Content Studio</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}?v=2">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<a class="brand" href="/"><span class="brand-icon">A</span><span class="brand-label"><strong>AG-10 Studio</strong><small>Agentic learning</small></span></a>
+<div class="workspace-caption">PROJECT WORKSPACE</div>
+<div class="project-pill"><span class="project-icon">ED</span><span><strong>Educational content</strong><small>Version 1.0</small></span><span class="chevron">⌄</span></div>
+<div class="nav-caption">WORKFLOW</div>
+<nav class="agent-nav" aria-label="Agent workflow">
+<button class="nav-item" data-agent="curriculum"><span class="nav-icon">01</span><span>Curriculum plan</span></button>
+<button class="nav-item" data-agent="content"><span class="nav-icon">02</span><span>Learning content</span></button>
+<button class="nav-item" data-agent="assessment"><span class="nav-icon">03</span><span>Assessment</span></button>
+<button class="nav-item active" data-agent="review"><span class="nav-icon">04</span><span>Quality review</span><span class="nav-state"></span></button>
+</nav>
+<div class="sidebar-bottom"><div class="connection"><span class="connection-dot"></span><div><strong>Gemini connection</strong><small id="connectionState">Ready to configure</small></div></div><div class="user-card"><span class="user-avatar">MK</span><span><strong>My workspace</strong><small>Local development</small></span><span class="more">•••</span></div></div>
+</aside>
+<main class="main">
+<header class="topbar"><div class="crumb"><span>AG-10 Project</span><b>/</b><strong id="crumbAgent">Quality review</strong></div><div class="topbar-right"><span class="environment"><i></i>Development</span><span class="avatar">MK</span></div></header>
+<section class="welcome"><div><div class="eyebrow"><span class="sparkle">✳</span> AGENTIC AI · EDUCATION</div><h1 id="pageTitle">Educational content review</h1><p class="intro" id="pageIntro">Check lesson plans, learning material, and assessments for clarity and quality.</p></div><span class="version-badge">PROJECT v1.0</span></section>
+<section class="workflow-strip" aria-label="Agent workflow">
+<div class="workflow-step"><span>01</span><div><strong>Plan</strong><small>Learning goals</small></div></div><i class="step-line"></i><div class="workflow-step"><span>02</span><div><strong>Create</strong><small>Study material</small></div></div><i class="step-line"></i><div class="workflow-step"><span>03</span><div><strong>Assess</strong><small>Check learning</small></div></div><i class="step-line"></i><div class="workflow-step current"><span>04</span><div><strong>Review</strong><small>Quality check</small></div></div>
+</section>
+<div class="workspace-grid">
+<section class="panel form-panel">
+<div class="panel-title"><div><span class="panel-kicker">AGENT INPUT</span><h2 id="formTitle">Review learning materials</h2></div><span class="required-note"><i></i>Required fields</span></div>
+<p class="panel-description" id="formDescription">Provide the materials you want the educational review agent to evaluate.</p>
+<form id="agentForm">
+<div class="form-grid">
+<div class="field"><label for="subject">Subject <span>*</span></label><input id="subject" name="subject" required value="Computer Science" placeholder="e.g. Biology"></div>
+<div class="field"><label for="topic">Topic <span>*</span></label><input id="topic" name="topic" required value="Introduction to Artificial Intelligence" placeholder="e.g. Cell structure"></div>
+<div class="field full"><label for="classLevel">Class or learner level <span>*</span></label><input id="classLevel" name="class_level" required value="BCA First Year" placeholder="e.g. Grade 10"></div>
+<div class="field full" id="lessonField"><label for="lessonPlan">Lesson plan</label><textarea id="lessonPlan" name="lesson_plan" rows="3" placeholder="Add the lesson outline or learning goals…">Introduction, definition, types and applications of AI.</textarea></div>
+<div class="field full" id="contentField"><label for="educationalContent">Educational content</label><textarea id="educationalContent" name="educational_content" rows="4" placeholder="Paste the study material to review…">Artificial Intelligence enables machines to perform tasks that normally require human intelligence. Applications include healthcare, education, banking and transportation.</textarea></div>
+<div class="field full" id="assessmentField"><label for="assessment">Assessment or quiz</label><textarea id="assessment" name="assessment" rows="3" placeholder="Add questions and answer key, if available…"></textarea></div>
+<div class="field" id="durationField"><label for="duration">Lesson duration</label><select id="duration" name="duration"><option>45 minutes</option><option selected>60 minutes</option><option>90 minutes</option><option>Custom</option></select></div>
+<div class="field" id="questionField"><label for="numQuestions">Number of questions</label><select id="numQuestions" name="num_questions"><option>3</option><option selected>5</option><option>10</option><option>15</option></select></div>
+</div>
+<div class="form-actions"><span><b>Privacy</b> · Content is sent to Gemini when you generate.</span><button class="button primary" type="submit"><span>✳</span><span id="submitLabel">Run quality review</span><span class="arrow">→</span></button></div>
+</form></section>
+<aside class="side-column">
+<section class="panel result-panel">
+<div class="result-top"><div><span class="panel-kicker">AGENT OUTPUT</span><h2>Review report</h2></div><span class="live-indicator"><i></i>Ready</span></div>
+<div id="emptyState" class="empty-state"><div class="empty-art"><span>✳</span><i></i><b></b></div><h3>Your report will appear here</h3><p>Complete the project details and run the agent to generate a structured result.</p></div>
+<div id="outputState" class="output-state" hidden><div class="output-meta"><span id="outputAgent">Review Agent</span><button type="button" id="copyButton" class="copy-button">Copy</button></div><pre id="outputText"></pre></div>
+<div id="errorState" class="error-state" hidden><span class="error-mark">!</span><div><strong id="errorTitle">Generation needs attention</strong><p id="errorText"></p><a href="https://aistudio.google.com/rate-limit?timeRange=last-28-days" target="_blank" rel="noreferrer">Check Gemini quota <span>↗</span></a></div></div>
+<div class="result-footer"><span>Powered by Gemini</span><span class="secure">⌑ Your key stays on the server</span></div>
+</section>
+<section class="tip-card"><span class="tip-icon">✦</span><div><strong>Good reviews need context</strong><p>Include the learner level, lesson goals, and answer key to get a more useful quality check.</p></div></section>
+</aside></div>
+<footer class="footer"><span>AG-10 · Educational Content Development</span><span>Curriculum <b>·</b> Content <b>·</b> Assessment <b>·</b> Review</span></footer>
+</main></div>
+<script src="{{ url_for('static', filename='script.js') }}?v=5" defer></script>
+</body></html>
